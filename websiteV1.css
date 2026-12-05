@@ -1,0 +1,549 @@
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 30px;
+      background: #f2f5f8;
+      transition: background-color 200ms ease;
+    }
+
+    body.angle-green {
+      background: #e8f5e9;
+    }
+
+    body.angle-yellow {
+      background: #fff8e1;
+    }
+
+    body.angle-red {
+      background: #ffebee;
+    }
+
+    body.angle-neutral {
+      background: #f2f5f8;
+    }
+
+    .sensor {
+      background: white;
+      padding: 20px;
+      margin: 15px auto;
+      border-radius: 12px;
+      max-width: 350px;
+    }
+
+    .angle {
+      font-size: 42px;
+      font-weight: bold;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 0 auto 20px;
+    }
+
+    .connection-controls {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .window-dropdown {
+      position: relative;
+      z-index: 20;
+    }
+
+    .window-dropdown summary {
+      padding: 12px 16px;
+      border: 1px solid #c7d9e5;
+      border-radius: 8px;
+      background: white;
+      color: #263238;
+      cursor: pointer;
+      font-weight: bold;
+      list-style: none;
+    }
+
+    .window-dropdown summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .window-dropdown summary::after {
+      margin-left: 8px;
+      color: #1769aa;
+      content: "▾";
+    }
+
+    .window-dropdown[open] summary,
+    .window-dropdown summary:hover,
+    .window-dropdown summary:focus-visible {
+      border-color: #1769aa;
+      outline: 2px solid rgba(23, 105, 170, 0.18);
+    }
+
+    .window-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      z-index: 21;
+      box-sizing: border-box;
+      width: 280px;
+      padding: 14px;
+      border: 1px solid #dce5eb;
+      border-radius: 10px;
+      background: white;
+      box-shadow: 0 10px 24px rgba(38, 50, 56, 0.18);
+      text-align: left;
+    }
+
+    .window-toggle {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: #263238;
+      cursor: pointer;
+    }
+
+    .window-toggle input {
+      margin-top: 3px;
+      accent-color: #1769aa;
+    }
+
+    .window-toggle small {
+      display: block;
+      margin-top: 4px;
+      color: #607d8b;
+      line-height: 1.4;
+    }
+
+    .data-menu {
+      width: 320px;
+      max-width: calc(100vw - 32px);
+    }
+
+    .data-menu h2 {
+      margin: 0 0 12px;
+      color: #263238;
+      font-size: 16px;
+    }
+
+    .data-stats {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+    }
+
+    .data-stats div {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .data-stats dt {
+      color: #607d8b;
+      font-size: 13px;
+    }
+
+    .data-stats dd {
+      margin: 0;
+      color: #263238;
+      font-size: 14px;
+      font-weight: bold;
+      text-align: right;
+    }
+
+    .data-scope {
+      margin: 12px 0 0;
+      color: #607d8b;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .dashboard {
+      display: grid;
+      grid-template-columns:
+        minmax(260px, 350px)
+        minmax(280px, 420px)
+        minmax(230px, 270px);
+      justify-content: center;
+      align-items: start;
+      gap: 16px;
+    }
+
+    .dashboard.sensors-hidden {
+      grid-template-columns: minmax(280px, 420px) minmax(230px, 270px);
+    }
+
+    .sensor-column {
+      min-width: 0;
+    }
+
+    .knee-card {
+      max-width: 420px;
+      min-height: 455px;
+    }
+
+    .exercise-sidebar {
+      max-width: 270px;
+      position: relative;
+      z-index: 2;
+      text-align: left;
+      background: linear-gradient(155deg, #fff, #f3f8fc);
+      border: 1px solid #dce5eb;
+      box-shadow: 0 8px 24px rgba(38, 50, 56, 0.08);
+    }
+
+    .exercise-menu {
+      position: relative;
+      z-index: 3;
+      margin-bottom: 16px;
+    }
+
+    .exercise-menu-trigger {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 5px;
+      width: 100%;
+      padding: 14px 42px 14px 14px;
+      border: 1px solid #c7d9e5;
+      border-radius: 10px;
+      background: #eaf3fa;
+      color: #263238;
+      text-align: left;
+      box-shadow: 0 3px 10px rgba(38, 50, 56, 0.08);
+    }
+
+    .exercise-menu-trigger:hover,
+    .exercise-menu-trigger:focus-visible {
+      border-color: #1769aa;
+      background: #e2eff8;
+      outline: 2px solid rgba(23, 105, 170, 0.18);
+    }
+
+    .menu-kicker {
+      color: #607d8b;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+    }
+
+    .menu-chevron {
+      position: absolute;
+      top: 50%;
+      right: 15px;
+      color: #1769aa;
+      font-size: 22px;
+      transform: translateY(-50%);
+    }
+
+    .exercise-menu-panel {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      z-index: 6;
+      display: none;
+      box-sizing: border-box;
+      width: min(320px, calc(100vw - 80px));
+      padding: 16px;
+      border: 1px solid #dce5eb;
+      border-radius: 12px;
+      background: white;
+      box-shadow: 0 12px 30px rgba(38, 50, 56, 0.2);
+    }
+
+    .exercise-menu:hover .exercise-menu-panel,
+    .exercise-menu:focus-within .exercise-menu-panel {
+      display: block;
+    }
+
+    .exercise-controls label {
+      display: block;
+      margin-bottom: 6px;
+      color: #455a64;
+      font-weight: bold;
+    }
+
+    .rep-goal-label {
+      margin-top: 16px;
+    }
+
+    .exercise-controls select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #b0bec5;
+      border-radius: 8px;
+      background: white;
+      color: #263238;
+      font-size: 16px;
+      box-shadow: 0 2px 6px rgba(38, 50, 56, 0.06);
+    }
+
+    .exercise-controls select:focus {
+      border-color: #1769aa;
+      outline: 2px solid rgba(23, 105, 170, 0.18);
+    }
+
+    .exercise-range {
+      margin: 12px 0 0;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #eaf3fa;
+      color: #1769aa;
+      font-weight: bold;
+      line-height: 1.4;
+    }
+
+    .workout-progress {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid #dce5eb;
+    }
+
+    .workout-progress h3 {
+      margin: 0 0 12px;
+      color: #263238;
+      font-size: 18px;
+    }
+
+    .rep-total {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      color: #607d8b;
+      font-size: 14px;
+    }
+
+    .rep-total strong {
+      color: #1769aa;
+      font-size: 38px;
+      line-height: 1;
+    }
+
+    .set-progress,
+    .set-accuracy,
+    .pace-feedback,
+    .position-feedback {
+      margin: 12px 0 0;
+      color: #37474f;
+      line-height: 1.45;
+    }
+
+    .set-accuracy {
+      padding: 10px 12px;
+      border-left: 4px solid #4c9a63;
+      border-radius: 0 8px 8px 0;
+      background: #edf7ef;
+      color: #2e6840;
+      font-weight: bold;
+    }
+
+    .position-feedback {
+      padding: 10px 12px;
+      border-left: 4px solid #90a4ae;
+      border-radius: 0 8px 8px 0;
+      background: #edf2f5;
+    }
+
+    .position-feedback[data-state="good"] {
+      border-color: #4c9a63;
+      background: #edf7ef;
+    }
+
+    .position-feedback[data-state="adjust"] {
+      border-color: #d29d2b;
+      background: #fff8e6;
+    }
+
+    .position-feedback[data-state="limit"] {
+      border-color: #cf5b5b;
+      background: #fff0f0;
+    }
+
+    .position-feedback[data-state="rest"] {
+      border-color: #bf5b25;
+      background: #fff3e0;
+      color: #6d4c41;
+      font-weight: bold;
+    }
+
+    .pace-feedback {
+      min-height: 42px;
+      padding: 10px;
+      border-radius: 8px;
+      background: #edf2f5;
+    }
+
+    .tracking-note {
+      margin: 14px 0 0;
+      color: #607d8b;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .knee-visual {
+      width: 100%;
+      max-width: 350px;
+      height: 360px;
+      margin: 8px auto 0;
+    }
+
+    .knee-visual text {
+      font-family: Arial, sans-serif;
+      fill: #263238;
+    }
+
+    .knee-legend {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 4px auto;
+      color: #455a64;
+      font-size: 12px;
+    }
+
+    .knee-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-mark {
+      display: inline-block;
+      width: 14px;
+      height: 10px;
+      box-sizing: border-box;
+    }
+
+    .actual-mark {
+      border: 1px solid #718693;
+      border-radius: 3px;
+      background: #b8c6cf;
+      opacity: 0.55;
+    }
+
+    .ideal-mark {
+      height: 0;
+      border-top: 3px dashed #008fa3;
+    }
+
+    .ideal-motion-label {
+      margin: 2px 0 8px;
+      color: #007c8e;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    #shinSegment {
+      will-change: transform;
+    }
+
+    #visualAngleLabel,
+    #simulationValue {
+      transition: fill 200ms ease, color 200ms ease;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #visualAngleLabel,
+      #simulationValue {
+        transition: none;
+      }
+    }
+
+    .simulation {
+      margin-top: 8px;
+    }
+
+    .simulation input[type="range"] {
+      width: 85%;
+      cursor: pointer;
+    }
+
+    .simulation-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 85%;
+      margin: 0 auto 6px;
+      color: #455a64;
+      font-size: 14px;
+    }
+
+    @media (max-width: 760px) {
+      .dashboard {
+        grid-template-columns: 1fr;
+      }
+
+      .dashboard.sensors-hidden {
+        grid-template-columns: 1fr;
+      }
+
+      .sensor-column,
+      .knee-card,
+      .exercise-sidebar {
+        max-width: 420px;
+        width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+
+    @media (min-width: 761px) and (max-width: 1050px) {
+      .dashboard {
+        grid-template-columns: minmax(260px, 350px) minmax(280px, 420px);
+      }
+
+      .dashboard.sensors-hidden {
+        grid-template-columns: minmax(280px, 420px) minmax(230px, 270px);
+      }
+
+      .exercise-sidebar {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+        max-width: 100%;
+      }
+
+      .dashboard.sensors-hidden .exercise-sidebar {
+        grid-column: auto;
+        display: block;
+        max-width: 270px;
+      }
+
+      .dashboard.sensors-hidden .workout-progress {
+        margin-top: 22px;
+        padding-top: 18px;
+        border-top: 1px solid #dce5eb;
+        border-left: 0;
+        padding-left: 0;
+      }
+
+      .workout-progress {
+        margin-top: 0;
+        padding-top: 0;
+        border-top: 0;
+        border-left: 1px solid #dce5eb;
+        padding-left: 24px;
+      }
+    }
+
+    button {
+      padding: 12px 22px;
+      border: none;
+      border-radius: 8px;
+      background: #1769aa;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      background: #9aa8b3;
+      cursor: not-allowed;
+    }
