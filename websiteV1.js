@@ -586,18 +586,17 @@
     }
 
     function drawKneeVisualization(bendingRotation) {
-      const visualJointAngle = 180 - bendingRotation;
-      const arcRadians = (Math.PI * visualJointAngle) / 180;
+      const arcRadians = (Math.PI * bendingRotation) / 180;
       const arcX = 150 - Math.sin(arcRadians) * 40;
       const arcY = 190 - Math.cos(arcRadians) * 40;
 
       document.getElementById("thighSegment").setAttribute(
         "transform",
-        "rotate(" + bendingRotation + " 150 190)"
+        "rotate(" + -bendingRotation + " 150 190)"
       );
       document.getElementById("kneeAngleArc").setAttribute(
         "d",
-        "M 150 150 A 40 40 0 0 0 " +
+        "M 150 230 A 40 40 0 0 1 " +
           arcX + " " + arcY
       );
     }
@@ -665,18 +664,17 @@
     }
 
     function drawIdealKneeVisualization(bendingRotation) {
-      const visualJointAngle = 180 - bendingRotation;
-      const arcRadians = (Math.PI * visualJointAngle) / 180;
+      const arcRadians = (Math.PI * bendingRotation) / 180;
       const arcX = 150 - Math.sin(arcRadians) * 40;
       const arcY = 190 - Math.cos(arcRadians) * 40;
 
       document.getElementById("idealThighSegment").setAttribute(
         "transform",
-        "rotate(" + bendingRotation + " 150 190)"
+        "rotate(" + -bendingRotation + " 150 190)"
       );
       document.getElementById("idealAngleArc").setAttribute(
         "d",
-        "M 150 150 A 40 40 0 0 0 " + arcX + " " + arcY
+        "M 150 230 A 40 40 0 0 1 " + arcX + " " + arcY
       );
     }
 
@@ -753,7 +751,8 @@
       if (Number.isFinite(thigh) &&
           Number.isFinite(shin)) {
 
-        const knee = thigh - shin;
+        const difference = thigh - shin;
+        const knee = ((difference + 180) % 360 + 360) % 360 - 180;
         kneeInputSource = "sensor";
         applyKneeAngle(knee);
       }
