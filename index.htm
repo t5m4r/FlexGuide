@@ -93,7 +93,7 @@
     <div class="sensor knee-card">
       <h2>Knee visualization</h2>
       <svg class="knee-visual" viewBox="-5 0 330 360" role="img"
-           aria-label="Translucent sensor-measured knee with a cyan ideal-motion overlay">
+           aria-label="Knee visualization with a fixed vertical shin and thigh rotating around the knee">
         <defs>
           <linearGradient id="limbTone" x1="0" x2="1" y1="0" y2="0">
             <stop offset="0" stop-color="#8295a3"/>
@@ -159,7 +159,7 @@
         </g>
         </g>
 
-        <g>
+        <g id="shinSegment" transform="rotate(0 150 190)">
           <path d="M127 182
                    C117 186 114 195 119 207
                    C124 219 128 232 129 246
@@ -255,7 +255,7 @@
 
         <text x="150" y="20" text-anchor="middle" font-size="16">Side view</text>
         <text id="visualAngleLabel" x="150" y="358"
-              text-anchor="middle" font-size="18" font-weight="bold">90°</text>
+              text-anchor="middle" font-size="18" font-weight="bold">0°</text>
       </svg>
       <div class="knee-legend">
         <span class="knee-legend-item">
@@ -270,10 +270,10 @@
       <div class="simulation">
         <div class="simulation-label">
           <label for="kneeSimulation">Simulate knee angle</label>
-          <strong id="simulationValue">90°</strong>
+          <strong id="simulationValue">0°</strong>
         </div>
         <input id="kneeSimulation" type="range" min="-180" max="180"
-               step="1" value="90"
+               step="1" value="0"
                oninput="setSimulatedKneeAngle(this.value)">
       </div>
     </div>
