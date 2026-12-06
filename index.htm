@@ -115,6 +115,7 @@
         <ellipse cx="150" cy="344" rx="58" ry="7" fill="#90a4ae" opacity="0.2"
                  filter="url(#softShadow)"/>
 
+        <g id="thighSegment" transform="rotate(0 150 190)">
         <path d="M130 24
                  C116 44 112 70 116 96
                  C120 119 113 141 116 161
@@ -156,8 +157,9 @@
           <path d="M147 139 L150 143 M152 139 L155 143 M157 139 L160 143"
                 stroke="#d3dde5" stroke-width="1" opacity="0.8"/>
         </g>
+        </g>
 
-        <g id="shinSegment" transform="rotate(0 150 190)">
+        <g>
           <path d="M127 182
                    C117 186 114 195 119 207
                    C124 219 128 232 129 246
@@ -215,6 +217,7 @@
         </g>
 
         <g id="idealKnee" pointer-events="none">
+          <g id="idealThighSegment" transform="rotate(0 150 190)">
           <path d="M130 24
                    C116 44 112 70 116 96
                    C120 119 113 141 116 161
@@ -225,6 +228,7 @@
                    C181 61 174 39 166 24 Z"
                 fill="none" stroke="#008fa3" stroke-width="3"
                 stroke-dasharray="7 5" stroke-linejoin="round"/>
+          </g>
           <g id="idealShinSegment" transform="rotate(0 150 190)">
             <path d="M127 182
                      C117 186 114 195 119 207
@@ -326,7 +330,6 @@
   <p id="status">Waiting for connection...</p>
 
   <script src="websiteV1.js" defer></script>
-  <script src="thighMotion.js" defer></script>
 
 </body>
 </html>
