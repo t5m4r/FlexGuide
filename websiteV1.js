@@ -591,7 +591,7 @@
       const arcX = 150 - Math.sin(arcRadians) * 40;
       const arcY = 190 - Math.cos(arcRadians) * 40;
 
-      document.getElementById("shinSegment").setAttribute(
+      document.getElementById("thighSegment").setAttribute(
         "transform",
         "rotate(" + bendingRotation + " 150 190)"
       );
@@ -670,7 +670,7 @@
       const arcX = 150 - Math.sin(arcRadians) * 40;
       const arcY = 190 - Math.cos(arcRadians) * 40;
 
-      document.getElementById("idealShinSegment").setAttribute(
+      document.getElementById("idealThighSegment").setAttribute(
         "transform",
         "rotate(" + bendingRotation + " 150 190)"
       );
